@@ -24,3 +24,18 @@ CREATE TABLE IF NOT EXISTS stock_prices (
 
     UNIQUE (stock_id, trade_date)
 );
+
+CREATE TABLE IF NOT EXISTS stock_intraday (
+    intraday_id INT AUTO_INCREMENT PRIMARY KEY,
+    stock_id INT NOT NULL,
+    trade_time DATETIME NOT NULL,
+    open_price DECIMAL(15, 6) NOT NULL,
+    high_price DECIMAL(15, 6) NOT NULL,
+    low_price DECIMAL(15, 6) NOT NULL,
+    close_price DECIMAL(15, 6) NOT NULL,
+    volume BIGINT NOT NULL,
+
+    FOREIGN KEY (stock_id) REFERENCES stocks(stock_id),
+
+    UNIQUE (stock_id, trade_time)
+);

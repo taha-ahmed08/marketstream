@@ -7,7 +7,7 @@ load_dotenv()
 API_KEY = os.getenv("TWELVE_DATA_API_KEY")
 
 
-def get_stock_data(symbol):
+def get_stock_data(symbol, interval="1day", outputsize=30):
 
     if not API_KEY:
         raise ValueError("API key is missing")
@@ -16,14 +16,19 @@ def get_stock_data(symbol):
 
     params = {
         "symbol": symbol,
-        "interval": "1day",
-        "outputsize": 30,
+        "interval": interval,
+        "outputsize": outputsize,
+        "timezone": "UTC",
         "apikey": API_KEY
     }
 
     response = requests.get(url, params=params, timeout=30)
 
-    response.raise_for_status()
+    if not response.ok:
+        raise RuntimeError(
+            "API request failed with status "
+            + str(response.status_code)
+        )
 
     data = response.json()
 

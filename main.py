@@ -1,3 +1,4 @@
+import time
 from ingestion.extract import get_stock_data
 from processing.transform import transform_stock_data
 from database.load import load_stock_data
@@ -33,4 +34,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    try:
+        while True:
+            main()
+
+            print("\nWaiting 5 minutes before next update...")
+            time.sleep(300)
+
+    except KeyboardInterrupt:
+        print("\nETL pipeline stopped.")
