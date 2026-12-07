@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_stock_prices
+    description: Cleaned and deduplicated daily stock market data.
+
+    columns:
+      - name: symbol
+        description: Stock market ticker symbol.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AAPL', 'AMZN', 'MSFT', 'NVDA', 'GOOGL', 'TSLA']
+
+      - name: trade_date
+        data_tests:
+          - not_null
+
+      - name: open_price
+        data_tests:
+          - not_null
+
+      - name: high_price
+        data_tests:
+          - not_null
+
+      - name: low_price
+        data_tests:
+          - not_null
+
+      - name: close_price
+        data_tests:
+          - not_null
+
+      - name: volume
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
