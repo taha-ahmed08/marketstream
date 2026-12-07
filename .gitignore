@@ -224,3 +224,25 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Backup virtual environment
+.venv_backup/
+
+# dbt
+dbt_packages/
+profiles.yml
+
+# Google Cloud credentials
+application_default_credentials.json
+service-account*.json
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+profiles.yml
+.user.yml
+
+# Tableau temporary files
+*.twbr
+.~*

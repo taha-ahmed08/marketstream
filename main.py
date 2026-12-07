@@ -1,6 +1,5 @@
-import time
 from ingestion.extract import get_stock_data
-from processing.transform import transform_stock_data
+from processing.transform import prepare_stock_data
 from database.load import load_stock_data
 
 
@@ -15,32 +14,35 @@ def main():
         "TSLA": "Tesla"
     }
 
+    successful = 0
+    failed = 0
+
     for symbol, company_name in stocks.items():
 
         try:
+
             print("\nExtracting data for", symbol)
             data = get_stock_data(symbol)
 
-            print("Transforming data...")
-            df = transform_stock_data(data)
+            print("Preparing data for ingestion...")
+            df = prepare_stock_data(data, company_name)
 
-            print("Loading data into MySQL...")
-            load_stock_data(df, company_name)
+            print("Loading data into BigQuery...")
+            load_stock_data(df)
+
+            successful += 1
 
         except Exception as error:
+
             print("Failed to process", symbol, "-", error)
 
-    print("\nETL pipeline finished!")
+            failed += 1
+
+    print("\nIngestion pipeline finished!")
+    print("Successful:", successful)
+    print("Failed:", failed)
 
 
 if __name__ == "__main__":
 
-    try:
-        while True:
-            main()
-
-            print("\nWaiting 5 minutes before next update...")
-            time.sleep(300)
-
-    except KeyboardInterrupt:
-        print("\nETL pipeline stopped.")
+    main()
