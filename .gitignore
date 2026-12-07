@@ -246,3 +246,18 @@ profiles.yml
 # Tableau temporary files
 *.twbr
 .~*
+
+# dbt
+target/
+dbt_packages/
+logs/
+profiles.yml
+.user.yml
+
+# Tableau temporary files
+*.twbr
+.~*
+
+# Google Cloud credentials
+application_default_credentials.json
+service-account*.json
