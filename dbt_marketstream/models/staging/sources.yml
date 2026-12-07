@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: marketstream
+    database: marketstream-517021
+    schema: marketstream
+
+    tables:
+      - name: raw_stock_prices
+        description: Raw stock market data from Twelve Data API.
